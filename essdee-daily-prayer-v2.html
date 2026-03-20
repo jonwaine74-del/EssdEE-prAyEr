@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>essdee | Daily Prayer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --gold:       #c9a84c;
+  --gold-light: #e8cc7a;
+  --gold-dim:   #7a6030;
+  --gold-pale:  rgba(201,168,76,0.12);
+  --ivory:      #f5f0e8;
+  --deep:       #060402;
+}
+
+html, body {
+  height: 100%;
+  background: var(--deep);
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+}
+
+/* ═══════════════════════════════════════════
+   FULL-PAGE SCENE
+═══════════════════════════════════════════ */
+.scene {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Cinematic sky gradient */
+.scene-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 100% 55% at 50% 0%,   rgba(160,100,15,0.55)  0%, transparent 65%),
+    radial-gradient(ellipse 60%  80% at 15% 40%,   rgba(80,45,8,0.40)     0%, transparent 65%),
+    radial-gradient(ellipse 60%  80% at 85% 40%,   rgba(80,45,8,0.40)     0%, transparent 65%),
+    radial-gradient(ellipse 80%  40% at 50% 100%,  rgba(30,18,4,0.70)     0%, transparent 70%),
+    linear-gradient(180deg, #0e0904 0%, #1c1207 25%, #100c05 55%, #060402 100%);
+}
+
+/* God rays */
+.rays {
+  position: absolute; inset: 0; z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.ray {
+  position: absolute;
+  top: -5%;
+  left: 50%;
+  height: 115%;
+  transform-origin: top center;
+  background: linear-gradient(180deg, rgba(201,168,76,0.18) 0%, transparent 75%);
+  border-radius: 50%;
+  animation: ray-breathe 6s ease-in-out infinite;
+}
+.ray:nth-child(1){ width:320px; transform:translateX(-50%) rotate(-28deg); opacity:.5; animation-delay:0s; }
+.ray:nth-child(2){ width:180px; transform:translateX(-50%) rotate(-14deg); opacity:.4; animation-delay:.8s; }
+.ray:nth-child(3){ width:280px; transform:translateX(-50%) rotate(0deg);   opacity:.55;animation-delay:1.6s;}
+.ray:nth-child(4){ width:160px; transform:translateX(-50%) rotate(14deg);  opacity:.35;animation-delay:2.4s;}
+.ray:nth-child(5){ width:240px; transform:translateX(-50%) rotate(28deg);  opacity:.4; animation-delay:3.2s;}
+@keyframes ray-breathe {
+  0%,100%{ opacity-ratio: 1; filter:blur(0px); }
+  50%{ filter:blur(1px); }
+}
+
+/* Star field */
+.stars {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 8%  12%, rgba(255,240,180,.7)  0%,transparent 100%),
+    radial-gradient(1px   1px   at 22%  6%, rgba(255,240,180,.5)  0%,transparent 100%),
+    radial-gradient(1px   1px   at 38%  3%, rgba(255,240,180,.4)  0%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 55% 10%, rgba(255,240,180,.6)  0%,transparent 100%),
+    radial-gradient(1px   1px   at 72%  7%, rgba(255,240,180,.45) 0%,transparent 100%),
+    radial-gradient(2px   2px   at 88% 14%, rgba(255,240,180,.8)  0%,transparent 100%),
+    radial-gradient(1px   1px   at 93%  4%, rgba(255,240,180,.35) 0%,transparent 100%),
+    radial-gradient(1px   1px   at 13% 22%, rgba(255,240,180,.3)  0%,transparent 100%),
+    radial-gradient(1px   1px   at 78% 20%, rgba(255,240,180,.25) 0%,transparent 100%);
+}
+
+/* Grain */
+.grain {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  opacity: .045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 300px;
+}
+
+/* ═══════════════════════════════════════════
+   ANGEL LOGO — 75% background layer
+═══════════════════════════════════════════ */
+.angel-bg {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(75vw, 520px);
+  z-index: 3;
+  pointer-events: none;
+  user-select: none;
+}
+.angel-bg img {
+  width: 100%;
+  display: block;
+  /* blend the angel into the scene so it feels embedded, not pasted */
+  mix-blend-mode: luminosity;
+  opacity: .72;
+  filter:
+    drop-shadow(0 0 40px rgba(201,168,76,.35))
+    drop-shadow(0 0 80px rgba(201,168,76,.15))
+    brightness(1.08) contrast(1.05);
+  animation: angel-glow 5s ease-in-out infinite;
+}
+@keyframes angel-glow {
+  0%,100%{ filter: drop-shadow(0 0 36px rgba(201,168,76,.3)) drop-shadow(0 0 70px rgba(201,168,76,.12)) brightness(1.06) contrast(1.05); opacity:.70; }
+  50%{     filter: drop-shadow(0 0 52px rgba(201,168,76,.48)) drop-shadow(0 0 100px rgba(201,168,76,.22)) brightness(1.14) contrast(1.08); opacity:.80; }
+}
+
+/* Bottom fade — makes angel melt into deep */
+.angel-fade {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 38%;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(0deg, var(--deep) 0%, transparent 100%);
+}
+
+/* ═══════════════════════════════════════════
+   FOREGROUND CONTENT
+═══════════════════════════════════════════ */
+.content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 600px;
+  padding: 0 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 60px;
+}
+
+/* DATE */
+.date-block {
+  width: 100%;
+  padding-top: 26px;
+  padding-left: 4px;
+}
+.date-block .d-name {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: .58rem;
+  letter-spacing: .25em;
+  color: var(--gold);
+  text-transform: uppercase;
+  opacity: .9;
+}
+.date-block .d-full {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-style: italic;
+  color: rgba(245,240,232,.65);
+  margin-top: 2px;
+  letter-spacing: .04em;
+}
+
+/* BRAND MARK */
+.brand-mark {
+  margin-top: 18px;
+  font-family: 'Dancing Script', cursive;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: .06em;
+  text-shadow: 0 0 30px rgba(201,168,76,.5), 0 0 60px rgba(201,168,76,.2);
+  animation: brand-pulse 4s ease-in-out infinite;
+}
+@keyframes brand-pulse {
+  0%,100%{ text-shadow: 0 0 28px rgba(201,168,76,.45), 0 0 55px rgba(201,168,76,.18); }
+  50%{     text-shadow: 0 0 40px rgba(201,168,76,.70), 0 0 80px rgba(201,168,76,.30); }
+}
+
+/* TOGGLE */
+.toggle-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+.tog {
+  background: transparent;
+  border: 1px solid var(--gold-dim);
+  color: var(--gold-dim);
+  font-family: 'Cinzel Decorative', serif;
+  font-size: .55rem;
+  letter-spacing: .2em;
+  padding: 7px 22px;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all .3s;
+  text-transform: uppercase;
+}
+.tog.on, .tog:hover {
+  background: var(--gold-pale);
+  border-color: var(--gold);
+  color: var(--gold-light);
+  box-shadow: 0 0 18px rgba(201,168,76,.22);
+}
+
+/* GOLD RULE */
+.rule {
+  width: min(70vw,300px);
+  height: 1px;
+  margin: 20px 0;
+  background: linear-gradient(90deg, transparent, var(--gold-dim) 30%, var(--gold) 50%, var(--gold-dim) 70%, transparent);
+  opacity: .75;
+}
+
+/* PRAYER CARD */
+.prayer-card {
+  width: 100%;
+  background: linear-gradient(155deg,
+    rgba(20,14,5,.92) 0%,
+    rgba(12,8,3,.95) 100%);
+  border: 1px solid rgba(201,168,76,.18);
+  border-radius: 3px;
+  padding: 28px 26px 24px;
+  position: relative;
+  box-shadow:
+    0 8px 60px rgba(0,0,0,.7),
+    inset 0 0 40px rgba(201,168,76,.03);
+  animation: card-rise .7s ease both;
+}
+@keyframes card-rise {
+  from{ opacity:0; transform:translateY(20px); }
+  to{   opacity:1; transform:translateY(0); }
+}
+
+/* corner ornaments */
+.prayer-card::before,
+.prayer-card::after {
+  content:'';
+  position:absolute;
+  width:20px; height:20px;
+  border-color: var(--gold-dim);
+  border-style: solid;
+  opacity: .5;
+}
+.prayer-card::before{ top:8px;    left:8px;  border-width:1px 0 0 1px; }
+.prayer-card::after{  bottom:8px; right:8px; border-width:0 1px 1px 0; }
+
+.card-label {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: .55rem;
+  letter-spacing: .28em;
+  color: var(--gold);
+  text-align: center;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  opacity: .85;
+}
+
+.prayer-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.18rem;
+  line-height: 1.9;
+  color: var(--ivory);
+  font-style: italic;
+  text-align: center;
+  font-weight: 300;
+  min-height: 76px;
+  transition: opacity .4s;
+}
+
+.wisdom-rule {
+  width: 48px; height: 1px;
+  margin: 18px auto 14px;
+  background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+}
+
+.wisdom-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: .94rem;
+  line-height: 1.75;
+  color: rgba(245,240,232,.58);
+  text-align: center;
+  letter-spacing: .015em;
+  min-height: 40px;
+  transition: opacity .4s;
+}
+
+/* Shimmer loading */
+.shimmer {
+  background: linear-gradient(90deg,
+    rgba(201,168,76,.05) 0%,
+    rgba(201,168,76,.14) 50%,
+    rgba(201,168,76,.05) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s linear infinite;
+  border-radius: 4px;
+  color: transparent !important;
+  font-style: normal !important;
+}
+@keyframes shimmer {
+  0%  { background-position: -200% 0; }
+  100%{ background-position:  200% 0; }
+}
+
+.err { color:#d97070; font-size:.85rem; font-style:italic; text-align:center; margin-top:10px; }
+
+/* GENERATE BUTTON */
+.gen-btn {
+  margin-top: 22px;
+  background: linear-gradient(135deg, rgba(201,168,76,.18), rgba(201,168,76,.07));
+  border: 1px solid rgba(201,168,76,.42);
+  color: var(--gold-light);
+  font-family: 'Cinzel Decorative', serif;
+  font-size: .58rem;
+  letter-spacing: .22em;
+  padding: 14px 40px;
+  cursor: pointer;
+  border-radius: 2px;
+  text-transform: uppercase;
+  transition: all .35s;
+  position: relative;
+  overflow: hidden;
+}
+.gen-btn::after {
+  content:'';
+  position:absolute; inset:0;
+  background: linear-gradient(135deg, rgba(201,168,76,.18), transparent);
+  opacity: 0;
+  transition: opacity .3s;
+}
+.gen-btn:hover::after { opacity:1; }
+.gen-btn:hover {
+  box-shadow: 0 0 32px rgba(201,168,76,.32), 0 0 70px rgba(201,168,76,.1);
+  border-color: var(--gold);
+}
+.gen-btn:disabled { opacity:.35; cursor:not-allowed; }
+
+/* ═══════════════════════════════════════════
+   POSTER PROMPT PANEL
+═══════════════════════════════════════════ */
+.prompt-panel {
+  margin-top: 30px;
+  width: 100%;
+  background: rgba(14,10,3,.88);
+  border: 1px solid rgba(201,168,76,.13);
+  border-radius: 3px;
+  padding: 22px 22px 20px;
+  position: relative;
+}
+.prompt-panel::before,
+.prompt-panel::after {
+  content:'';
+  position:absolute;
+  width:14px; height:14px;
+  border-color: rgba(201,168,76,.3);
+  border-style: solid;
+}
+.prompt-panel::before{ top:6px;    left:6px;  border-width:1px 0 0 1px; }
+.prompt-panel::after{  bottom:6px; right:6px; border-width:0 1px 1px 0; }
+
+.prompt-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: .52rem;
+  letter-spacing: .25em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  opacity: .8;
+  text-align: center;
+}
+
+.prompt-subhead {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: .78rem;
+  color: rgba(201,168,76,.55);
+  text-align: center;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.prompt-textarea {
+  width: 100%;
+  background: rgba(201,168,76,.04);
+  border: 1px solid rgba(201,168,76,.15);
+  border-radius: 2px;
+  padding: 14px 16px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: .92rem;
+  line-height: 1.7;
+  color: rgba(245,240,232,.75);
+  font-style: italic;
+  resize: none;
+  min-height: 120px;
+  margin-bottom: 10px;
+  outline: none;
+  caret-color: var(--gold);
+  transition: border-color .3s;
+}
+.prompt-textarea:focus {
+  border-color: rgba(201,168,76,.35);
+}
+.prompt-textarea.idle {
+  color: rgba(245,240,232,.28);
+}
+.tap-hint {
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: .78rem;
+  color: rgba(201,168,76,.45);
+  font-style: italic;
+  margin-bottom: 10px;
+  letter-spacing: .04em;
+}
+.copy-btn {
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: 1px solid rgba(201,168,76,.25);
+  color: rgba(201,168,76,.65);
+  font-family: 'Cinzel Decorative', serif;
+  font-size: .5rem;
+  letter-spacing: .2em;
+  padding: 9px;
+  cursor: pointer;
+  border-radius: 2px;
+  text-transform: uppercase;
+  transition: all .3s;
+}
+.copy-btn:hover, .copy-btn:active {
+  background: var(--gold-pale);
+  border-color: var(--gold);
+  color: var(--gold-light);
+}
+.copy-confirm {
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: .8rem;
+  color: var(--gold);
+  font-style: italic;
+  margin-top: 6px;
+  height: 18px;
+  transition: opacity .3s;
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media (max-width: 480px) {
+  .angel-bg { width: 85vw; }
+  .prayer-text { font-size: 1.05rem; }
+  .prayer-card { padding: 22px 16px 20px; }
+}
+</style>
+</head>
+<body>
+<div class="scene">
+
+  <!-- BACKGROUND LAYERS -->
+  <div class="scene-bg"></div>
+  <div class="rays">
+    <div class="ray"></div><div class="ray"></div><div class="ray"></div>
+    <div class="ray"></div><div class="ray"></div>
+  </div>
+  <div class="stars"></div>
+  <div class="grain"></div>
+
+  <!-- ANGEL LOGO — 75% embedded background -->
+  <div class="angel-bg">
+    <img src="/mnt/user-data/uploads/IMG-20260308-WA0000.jpg" alt="essdee angel" />
+  </div>
+  <div class="angel-fade"></div>
+
+  <!-- FOREGROUND CONTENT -->
+  <div class="content">
+
+    <!-- DATE -->
+    <div class="date-block">
+      <div class="d-name" id="dayName"></div>
+      <div class="d-full" id="fullDate"></div>
+    </div>
+
+    <!-- BRAND NAME -->
+    <div class="brand-mark">essdee</div>
+
+    <!-- MORNING / EVENING TOGGLE -->
+    <div class="toggle-row">
+      <button class="tog on"  id="btnM" onclick="setSession('morning')">Morning</button>
+      <button class="tog"     id="btnE" onclick="setSession('evening')">Evening</button>
+    </div>
+
+    <div class="rule"></div>
+
+    <!-- PRAYER CARD -->
+    <div class="prayer-card" id="prayerCard">
+      <div class="card-label" id="cardLabel">Morning Prayer</div>
+      <div class="prayer-text" id="prayerText">Press <em>Generate</em> to receive today's prayer.</div>
+      <div class="wisdom-rule"></div>
+      <div class="wisdom-text" id="wisdomText">A word of wisdom will follow each prayer.</div>
+      <div class="err" id="errMsg" style="display:none"></div>
+    </div>
+
+    <!-- GENERATE BUTTON -->
+    <button class="gen-btn" id="genBtn" onclick="generatePrayer()">✦ &nbsp;Generate Prayer&nbsp; ✦</button>
+
+    <!-- GROK AURORA POSTER PROMPT PANEL -->
+    <div class="prompt-panel">
+      <div class="prompt-title">✦ Cinematic Poster Prompt ✦</div>
+      <div class="prompt-subhead">Grok Aurora → CapCut/Canva · 3-Step Workflow</div>
+      <div class="tap-hint">Tap inside → Select All → Copy</div>
+      <textarea class="prompt-textarea idle" id="promptBox" readonly rows="7">Generate a prayer first — your custom Grok Aurora poster prompt will appear here.</textarea>
+      <button class="copy-btn" id="copyBtn" onclick="copyPrompt()">⊞ &nbsp;Copy Prompt to Clipboard</button>
+      <div class="copy-confirm" id="copyConfirm"></div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /scene -->
+
+<script>
+// ── DATE ──────────────────────────────────────────────────────────
+const now    = new Date();
+const DAYS   = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+document.getElementById('dayName').textContent = DAYS[now.getDay()];
+document.getElementById('fullDate').textContent =
+  MONTHS[now.getMonth()] + ' ' + now.getDate() + ', ' + now.getFullYear();
+
+// ── SESSION ───────────────────────────────────────────────────────
+let session = now.getHours() >= 17 || now.getHours() < 4 ? 'evening' : 'morning';
+setSession(session);
+
+function setSession(s) {
+  session = s;
+  document.getElementById('btnM').classList.toggle('on', s === 'morning');
+  document.getElementById('btnE').classList.toggle('on', s === 'evening');
+  document.getElementById('cardLabel').textContent =
+    s === 'morning' ? '☀  Morning Prayer' : '🌙  Evening Prayer';
+}
+
+// ── POSTER PROMPT ─────────────────────────────────────────────────
+let currentPrompt = '';
+
+function buildPosterPrompt(prayerSnippet, wisdomSnippet, scripture, sess) {
+  const now = new Date();
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const dateStr = days[now.getDay()] + '  |  ' + months[now.getMonth()] + ' ' + now.getDate() + ', ' + now.getFullYear();
+  const timeAtmos = sess === 'morning'
+    ? 'golden dawn light breaking through dark storm clouds, God-rays piercing from above, warm amber and gold tones'
+    : 'deep indigo and amber twilight sky, stars emerging, last glow of sunset dissolving into darkness';
+
+  return `════════════════════════════════════════════
+essdee DAILY FAITH POSTER — MASTER TEMPLATE
+(Locked layout — use this EXACT structure every day,
+on ANY platform: Grok Aurora, ChatGPT, Gemini,
+Copilot, Adobe Firefly, Midjourney, or any AI image tool)
+════════════════════════════════════════════
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PART A — AI IMAGE GENERATION PROMPT
+(Paste into ANY AI image generator)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Generate a cinematic Christian faith background.
+9:16 vertical portrait format.
+Scene: ${timeAtmos}.
+Atmosphere: deep black and rich amber, baroque lighting, dramatic God-rays from above.
+Rules: NO people, NO faces, NO text, NO logos, NO symbols.
+Style: photorealistic, moody, sacred, cinematic. Fine film grain. High contrast.
+The lower two-thirds of the image must be dark enough for ivory/white text to be clearly readable over it.
+Leave the centre and bottom areas visually clean and uncluttered — they will have text layered on top.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PART B — POSTER ASSEMBLY (CapCut / Canva / Any Editor)
+Build layers in this EXACT order — NEVER change between sessions.
+This is the permanent essdee poster template.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+LAYER 1 ▸ BACKGROUND
+  • The AI-generated scene from Part A
+  • Full bleed, 9:16, no cropping
+
+LAYER 2 ▸ ESSDEE ANGEL — BACKGROUND ELEMENT ⚠
+  • Asset: essdee angel illustration (the brand logo figure)
+  • Position: dead-centre of poster
+  • Scale: 70–80% of poster height
+  • Blend mode: Luminosity or Soft Light
+  • Opacity: 35–45% MAXIMUM
+  ⚠ RULE: Angel sits BEHIND all text always.
+  ⚠ RULE: If any prayer text is hard to read over the angel, reduce angel opacity further.
+  ⚠ RULE: This layer must NEVER be above Layer 3, 4, 5 or 6.
+
+LAYER 3 ▸ DAY & DATE — TOP LEFT ⚠ LOCKED
+  • Font: Cinzel Decorative (or closest serif available)
+  • Colour: Gold #c9a84c — opacity 90%
+  • Size: ~18px equivalent
+  • Position: TOP-LEFT — 24px from left, 28px from top
+  • Format: ${dateStr}
+  ⚠ RULE: Always top-left. Never moves. Never centred.
+
+LAYER 4 ▸ FULL PRAYER — CENTRE ⚠ LOCKED
+  • Font: Cormorant Garamond Italic (or elegant serif italic)
+  • Colour: Ivory #f5f0e8
+  • Size: 28–34px — large, readable, breathing room
+  • Position: VERTICAL CENTRE of poster, horizontally centred
+  • Alignment: Centre-aligned text
+  • Line height: 1.8
+  • Max width: 80% of poster width
+  • Optional: add a soft dark gradient behind text block for readability
+  • FULL PRAYER TEXT (paste exactly as written):
+
+"${prayerSnippet}"
+
+LAYER 5 ▸ SCRIPTURE — BELOW PRAYER ⚠ LOCKED
+  • Font: Cinzel Decorative, gold #c9a84c, letter-spaced
+  • Size: ~16px, ALL CAPS or small caps
+  • Position: directly below prayer text, centred, ~20px gap
+  • Content: — ${scripture || 'Scripture Reference'} —
+
+LAYER 6 ▸ WISDOM MESSAGE — BOTTOM CENTRE ⚠ LOCKED
+  • Font: Cormorant Garamond Regular (not italic)
+  • Colour: rgba(245,240,232,0.65) — soft ivory, slightly faded
+  • Size: ~18px
+  • Position: BOTTOM CENTRE — above signature, ~60px from bottom
+  • Alignment: Centre-aligned
+  • Max width: 75% of poster width
+  • Content:
+
+"${wisdomSnippet}"
+
+LAYER 7 ▸ ESSDEE CURSIVE SIGNATURE — BOTTOM RIGHT ⚠ LOCKED
+  • Asset: essdee cursive script logo (dark/black version)
+  • Scale: 2–3% of poster width — small watermark size
+  • Position: BOTTOM-RIGHT — 12px from right edge, 12px from bottom
+  • Opacity: 65–75%
+  ⚠ RULE: Always present. Every poster. No exceptions.
+  ⚠ RULE: Never centred. Never enlarged. Bottom-right only.
+
+════════════════════════════════════════════
+REMINDER: This layout is fixed. Same structure
+every single day regardless of which AI tool
+you used to generate the background.
+════════════════════════════════════════════`;
+}
+
+// ── GENERATE ──────────────────────────────────────────────────────
+async function generatePrayer() {
+  const btn      = document.getElementById('genBtn');
+  const prayerEl = document.getElementById('prayerText');
+  const wisdomEl = document.getElementById('wisdomText');
+  const errEl    = document.getElementById('errMsg');
+  const promptEl = document.getElementById('promptBox');
+
+  btn.disabled = true;
+  errEl.style.display = 'none';
+
+  prayerEl.className = 'prayer-text shimmer';
+  prayerEl.textContent = 'Seeking the Spirit…';
+  wisdomEl.className = 'wisdom-text shimmer';
+  wisdomEl.textContent = 'A word is being prepared…';
+  promptEl.className = 'prompt-textarea idle';
+  promptEl.value = 'Building your poster prompt…';
+
+  const todayStr = DAYS[now.getDay()] + ', ' + MONTHS[now.getMonth()] + ' ' + now.getDate();
+
+  const userPrompt = `You are the spiritual voice of the Christian faith brand "essdee."
+Today is ${todayStr}. Write a ${session} prayer for believers.
+
+Return ONLY valid JSON — no markdown, no backticks:
+{
+  "prayer": "A poetic, heartfelt 3–4 sentence ${session} prayer. First person plural (we/our/us). Cinematic and scripture-rooted. Ends with Amen.",
+  "wisdom": "1–2 sentences of wisdom that deepen the prayer theme. Calm, affirming, grounded in scripture truth.",
+  "scripture": "One short scripture reference that anchors the prayer (book chapter:verse only, e.g. Psalm 46:10)"
+}`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        messages: [{ role: 'user', content: userPrompt }]
+      })
+    });
+
+    const data = await res.json();
+    const raw  = data.content?.find(b => b.type === 'text')?.text || '';
+    const clean = raw.replace(/```json|```/g, '').trim();
+    const parsed = JSON.parse(clean);
+
+    // Render prayer
+    prayerEl.className = 'prayer-text';
+    prayerEl.innerHTML = parsed.prayer + (parsed.scripture
+      ? `<br><span style="font-size:.85em;opacity:.55;font-style:normal;letter-spacing:.08em;display:block;margin-top:8px;">— ${parsed.scripture}</span>`
+      : '');
+
+    // Render wisdom
+    wisdomEl.className = 'wisdom-text';
+    wisdomEl.textContent = parsed.wisdom;
+
+    // Build Grok Aurora poster prompt
+    currentPrompt = buildPosterPrompt(parsed.prayer, parsed.wisdom, parsed.scripture, session);
+    promptEl.className = 'prompt-textarea';
+    promptEl.value = currentPrompt;
+    promptEl.style.height = 'auto';
+    promptEl.style.height = promptEl.scrollHeight + 'px';
+
+  } catch(e) {
+    prayerEl.className = 'prayer-text';
+    prayerEl.textContent = '';
+    wisdomEl.className = 'wisdom-text';
+    wisdomEl.textContent = '';
+    promptEl.className = 'prompt-textarea idle';
+    promptEl.value = 'Generate a prayer first to get your prompt.';
+    errEl.style.display = 'block';
+    errEl.textContent = 'Could not reach the server. Please try again.';
+  }
+
+  btn.disabled = false;
+}
+
+// ── COPY PROMPT ───────────────────────────────────────────────────
+function copyPrompt() {
+  if (!currentPrompt) return;
+  const confirmEl = document.getElementById('copyConfirm');
+  const textarea  = document.getElementById('promptBox');
+
+  // Try modern clipboard API first
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(currentPrompt).then(() => {
+      confirmEl.textContent = '✦ Copied — paste into Grok Aurora ✦';
+      confirmEl.style.opacity = '1';
+      setTimeout(() => { confirmEl.style.opacity = '0'; }, 3000);
+    }).catch(() => { fallbackCopy(textarea, confirmEl); });
+  } else {
+    fallbackCopy(textarea, confirmEl);
+  }
+}
+
+function fallbackCopy(textarea, confirmEl) {
+  // Select all text in textarea — works on mobile
+  textarea.focus();
+  textarea.select();
+  try {
+    textarea.setSelectionRange(0, 99999); // mobile
+    document.execCommand('copy');
+    confirmEl.textContent = '✦ Copied — paste into Grok Aurora ✦';
+  } catch(e) {
+    confirmEl.textContent = 'Tap inside the box → hold → Select All → Copy';
+  }
+  confirmEl.style.opacity = '1';
+  setTimeout(() => { confirmEl.style.opacity = '0'; }, 4000);
+}
+</script>
+</body>
+</html>
